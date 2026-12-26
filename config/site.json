@@ -1,0 +1,29 @@
+{
+  "title": "学而记",
+  "sections": {
+    "finance": {
+      "name": "金融学习",
+      "description": "记录金融知识、市场观察与研究思考。",
+      "path": "index.html",
+      "categories": {
+        "fundamentals": "金融基础",
+        "macro": "宏观经济",
+        "markets": "市场研究",
+        "risk": "风险管理"
+      },
+      "features": ["compound"]
+    },
+    "agents": {
+      "name": "AI Agent 学习开发",
+      "description": "记录智能体的学习、开发与实验过程。",
+      "path": "ai-agent.html",
+      "categories": {
+        "basics": "模型与工具",
+        "workflows": "工作流",
+        "evaluation": "评估测试",
+        "projects": "项目实践"
+      },
+      "features": ["checklist"]
+    }
+  }
+}

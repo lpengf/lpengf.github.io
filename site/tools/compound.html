@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复利计算器 · 学而记</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-section="finance">
+<header class="wrap"><a class="brand" href="../index.html">📗 学而记</a><nav aria-label="学习栏目"><a href="../index.html" aria-current="page">金融学习</a><a href="../ai-agent.html">AI Agent 学习开发</a></nav></header>
+<main class="wrap"><a href="../index.html">← 返回栏目</a><h1>复利计算器</h1><p>按固定年收益率估算复利增长，仅用于学习。</p><form id="compound" class="feature">
+<label>初始金额 <input name="principal" type="number" min="0" max="1000000000000" step="any" value="10000" required></label>
+<label>年收益率（%） <input name="rate" type="number" min="-100" max="1000" step="any" value="5" required></label>
+<label>年数 <input name="years" type="number" min="0" max="100" step="1" value="10" required></label>
+<output aria-live="polite"></output>
+<p>按年复利，假设收益率恒定，不含税费。仅供学习。</p>
+</form>
+</main>
+<footer class="wrap">学而记 · Pengfei's Learning Journal</footer>
+</body>
+</html>
