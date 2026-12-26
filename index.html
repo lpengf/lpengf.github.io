@@ -1,18 +1,13 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>学而记 · Pengfei 的学习日志</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#24332e;font-family:system-ui,"PingFang SC",sans-serif}a{color:#28644f;text-decoration:none}header,main,footer{max-width:1040px;margin:auto;padding:20px 24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dedfd3}strong{font-size:22px}nav{display:flex;gap:18px;font-size:14px}section{scroll-margin-top:20px}.hero{margin:16px 0 48px;padding:40px;border-radius:22px;background:#e9efdf;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden}.eyebrow{font-size:11px;letter-spacing:2px;color:#28644f;font-weight:700}h1{font:bold clamp(36px,6vw,64px) "Songti SC",Georgia,serif;margin:18px 0}p{line-height:1.8;color:#58685e}.button{display:inline-block;background:#28644f;color:white;padding:10px 16px;border-radius:8px;margin-top:12px}.book{flex-shrink:0;background:#34684f;color:#e4e8ce;width:140px;height:190px;border-left:8px solid #28553f;border-radius:4px 12px 12px 4px;transform:rotate(-12deg);box-shadow:6px 8px 0 #d6cbb0,12px 16px 20px #50634444;padding:22px 12px;font:14px Georgia;letter-spacing:2px}.lines{height:55px;margin:20px 0;background:repeating-linear-gradient(transparent 0 12px,#aec4a1 13px 14px)}h2{font-family:"Songti SC",Georgia,serif;font-size:32px;margin:6px 0 16px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}button,input{font:inherit;border:1px solid #d5d9ce;border-radius:9px;padding:8px 12px;background:transparent;color:inherit}button{cursor:pointer}.active,.button{background:#28644f;color:white}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{text-align:left;background:#fffdf7;padding:22px;border-radius:14px}.meta{font-size:13px;color:#58685e}.card h3{font-size:22px;margin:14px 0 4px}.card p{margin:0}.about{margin-top:48px;border-top:1px solid #dedfd3;padding-top:24px}footer{font-size:13px;color:#58685e;border-top:1px solid #dedfd3}dialog{width:min(600px,90%);border:1px solid #dedfd3;border-radius:16px;background:#faf8f1;color:#24332e;padding:24px}dialog::backdrop{background:#17251f77}#close{float:right}@media(max-width:600px){.hero{padding:24px;flex-direction:column;align-items:start}.book{height:100px;width:100px;padding:10px;font-size:10px}.lines{height:24px;margin:8px 0}.cards{grid-template-columns:1fr}header,main,footer{padding:16px}nav{gap:10px}}
-</style></head><body>
-<header><strong>📗 学而记</strong><nav><a href="#home">首页</a><a href="#archive">日志归档</a><a href="#about">关于</a></nav></header>
-<main><section class="hero" id="home"><div><div class="eyebrow">PERSONAL LEARNING JOURNAL</div><h1>把学习写成日常。</h1><p>记录技术、阅读与动手实践的过程。<br>积累思考，收藏每一次进步。</p><a class="button" href="#archive">浏览学习日志 ↗</a></div><div class="book" aria-hidden="true">FIELD NOTES<div class="lines"></div>VOL. 01</div></section>
-<section id="archive"><div class="eyebrow">THE JOURNAL</div><h2>学习日志</h2><div class="tools"><input id="search" type="search" placeholder="搜索日志…" aria-label="搜索日志"><div id="filters"></div></div><div id="cards" class="cards"></div><p id="empty" hidden>没有找到匹配的日志。</p></section>
-<section id="about" class="about"><div class="eyebrow">ABOUT</div><h2>关于这个空间</h2><p>我是 Pengfei。这里记录学习笔记、实践过程与阶段性总结。</p><a href="https://github.com/lpengf/">访问 GitHub 主页 ↗</a></section></main><footer>学而记 · Pengfei's Learning Journal</footer>
-<dialog id="reader"><button id="close" aria-label="关闭">×</button><article id="article"></article></dialog>
-<script>
-// 在数组中添加日志，日期使用 YYYY-MM-DD。
-const posts=[{date:"2026-12-26",category:"学习记录",title:"第一篇学习日志",summary:"建立学习日志的起点，记录目标、过程与收获。",body:["今天搭建了自己的学习日志网站。接下来，我会在这里记录学习中的问题、尝试和收获。","每篇笔记尽量回答三个问题：今天学了什么？遇到了什么问题？下一步准备做什么？","从小处开始，保持持续记录。"]}];
-const cards=document.querySelector('#cards'),reader=document.querySelector('#reader'),search=document.querySelector('#search'),filters=document.querySelector('#filters');let category='全部';
-function el(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
-function render(){cards.replaceChildren();filters.replaceChildren();['全部',...new Set(posts.map(p=>p.category))].forEach(c=>{const b=el('button',c,c===category?'active':'');b.onclick=()=>{category=c;render()};filters.append(b)});const q=search.value.trim().toLowerCase();const list=[...posts].sort((a,b)=>b.date.localeCompare(a.date)).filter(p=>(category==='全部'||category===p.category)&&[p.title,p.summary,p.category,...p.body].join(' ').toLowerCase().includes(q));list.forEach(p=>{const c=el('button','','card');c.append(el('div',p.date+' · '+p.category,'meta'),el('h3',p.title),el('p',p.summary),el('p','阅读全文 ↗'));c.onclick=()=>{const a=document.querySelector('#article');a.replaceChildren(el('p',p.date+' · '+p.category,'meta'),el('h2',p.title));p.body.forEach(t=>a.append(el('p',t)));reader.showModal()};cards.append(c)});document.querySelector('#empty').hidden=!!list.length}
-search.oninput=render;document.querySelector('#close').onclick=()=>reader.close();render();
-</script></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金融学习 · 学而记</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-section="finance">
+<div id="app"></div>
+</body>
+</html>
